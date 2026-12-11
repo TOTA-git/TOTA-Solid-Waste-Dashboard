@@ -120,6 +120,18 @@ ui <- dashboardPage(
 
 #OVERVIEW TAB----------------------------------------------------------------------------------------------------
   dashboardBody(
+    tags$style(HTML("
+          @media (min-width: 601px) and (max-width: 1100px) {
+            .tablet .col-sm-4 {
+              width: 100% !important;
+              max-width: 100% !important;}
+              
+            .tablet .col-sm-3 {
+              width: 100% !important;
+              max-width: 100% !important;}
+                    
+          }")),
+    
     use_theme(TOTA_theme),
     
     tabItems(
@@ -283,10 +295,13 @@ ui <- dashboardPage(
             subtitle = "Data is updated annually by the B.C. Ministry of Environment and Parks"
           ),
           
-          valueBoxOutput("TotalWasteRecentYear", width = 3),
-          valueBoxOutput("TotalBCtoTO", width = 3),
-          valueBoxOutput("YoY", width = 3),
-          valueBoxOutput("WastePerCapita", width = 3),
+          div(
+            class = "tablet",
+            valueBoxOutput("TotalWasteRecentYear", width = 3),
+            valueBoxOutput("TotalBCtoTO", width = 3),
+            valueBoxOutput("YoY", width = 3),
+            valueBoxOutput("WastePerCapita", width = 3)
+          ),
 
           box(
             title = "Select a Region",
@@ -428,9 +443,12 @@ ui <- dashboardPage(
                       style = "font-size: 14px; font-weight: normal;"),
           ),
           
-          valueBoxOutput("NumActive", width = 4),
-          valueBoxOutput("PrecentFoodWaste", width = 4),
-          valueBoxOutput("PrecentBreweryWaste", width = 4),
+          div(
+            class = "tablet",
+            valueBoxOutput("NumActive", width = 4),
+            valueBoxOutput("PrecentFoodWaste", width = 4),
+            valueBoxOutput("PrecentBreweryWaste", width = 4)
+          ),
 
           box(
             title = "Active Compost Facilities",

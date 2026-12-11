@@ -403,14 +403,24 @@ server <- function(input, output, session) {
                    "<br><b>Population: </b>", scales::comma(Population)
                  ))) + 
       
-      geom_col(aes(x = Year, y = Disposal_Rate_kg),
-               fill = "#76ACA9",
+      geom_col(aes(x = Year, y = Disposal_Rate_kg, fill = "Disposal Rate (kg/person)"),
                linewidth = 0.5) +
       
-      geom_line(aes(x = Year, y = Population * population_scale, group = Regional_District), color = "#D11B4A",
+      geom_line(aes(x = Year, y = Population * population_scale, group = Regional_District, colour = "Population"),
                 linewidth = 1) +
       
-     
+      scale_colour_manual(
+        name = NULL,
+        breaks = "Population",
+        values = c("Population" = "#D11B4A")
+      ) +
+      
+      scale_fill_manual(
+        name = NULL,
+        breaks = "Disposal Rate (kg/person)",
+        values = c("Disposal Rate (kg/person)" = "#76ACA9")
+      ) +
+      
       scale_x_continuous(
         breaks = seq(
           min(df$Year, na.rm = TRUE),
@@ -421,7 +431,7 @@ server <- function(input, output, session) {
       )+
       
       labs(
-        x = "Year",
+        x = "",
         y = "Disposal Rate (kg/person)"
       ) +
       
@@ -438,7 +448,9 @@ server <- function(input, output, session) {
         
       theme(axis.title = element_text(size = if (is_narrow) 10 else 20),
             axis.text = element_text(size = if (is_narrow) 8 else 18),
-            axis.text.x = element_text(angle = if (is_narrow) 50 else 0))
+            axis.text.x = element_text(angle = if (is_narrow) 50 else 0),
+            legend.position = "top",
+            legend.text = element_text(size = if (is_narrow) 8 else 18))
   })
   
   #REGIONAL WASTE TABLE-------------------------------------------------------------------------------------------------
